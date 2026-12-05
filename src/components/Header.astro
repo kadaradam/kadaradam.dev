@@ -1,0 +1,89 @@
+---
+import { Image } from "astro:assets";
+import portrait from "../assets/portrait.jpg";
+import { BOOKING_URL } from "../contact";
+---
+
+<header class="wrap person">
+	<div class="ph">
+		<Image
+			src={portrait}
+			alt="Portrait of Adam Kadar"
+			width={192}
+			height={116}
+			position="top"
+			densities={[2, 3]}
+			priority
+		/>
+	</div>
+	<p class="who">
+		<strong>Adam Kadar</strong>
+		<span>AI engineer. I have built software for companies since 2018.</span>
+	</p>
+	<nav aria-label="Main">
+		<a class="link" href="#work">What I fix</a>
+		<a class="link" href="#how">How it works</a>
+		<a class="link" href={BOOKING_URL}>Book a call</a>
+	</nav>
+</header>
+
+<style>
+.person {
+	display: grid;
+	grid-template:
+		"ph who" auto
+		"nav nav" auto / auto 1fr;
+	align-items: center;
+	column-gap: 0.75rem;
+	padding-top: clamp(1rem, 3.5vh, 2.25rem);
+	line-height: 1.3;
+}
+
+.ph {
+	grid-area: ph;
+	width: clamp(4rem, 10vh, 4.5rem);
+	aspect-ratio: 4 / 5;
+	overflow: hidden;
+	background: var(--photo);
+	border-radius: 0.1875rem;
+}
+
+/* Astro crops only from an edge, so it keeps the top of the photo and the frame shows a box in it: 1458 px of the 3888 px width, 972 px from the left, 486 px from the top */
+.ph img {
+	display: block;
+	width: calc(100% * 3888 / 1458);
+	max-width: none;
+	height: auto;
+	margin: calc(-100% * 486 / 1458) 0 0 calc(-100% * 972 / 1458);
+}
+
+.who {
+	grid-area: who;
+	display: grid;
+	max-width: 32rem;
+	text-wrap: pretty;
+}
+
+.who strong {
+	font-weight: 600;
+}
+
+nav {
+	grid-area: nav;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0 1.5rem;
+	margin-top: 0.25rem;
+}
+
+@media (min-width: 56rem) {
+	.person {
+		grid-template: "ph who nav" auto / auto 1fr auto;
+	}
+
+	nav {
+		margin-top: 0;
+		margin-left: 2rem;
+	}
+}
+</style>

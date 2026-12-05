@@ -8,7 +8,7 @@ Requires [mise](https://mise.jdx.dev).
 
 ```sh
 mise install     # Node, pnpm and repo tools, pinned in mise.toml
-mise run setup   # dependencies, Playwright's Chromium, git hooks
+mise run setup   # dependencies, Playwright's browsers, git hooks
 mise run dev     # http://localhost:4321
 ```
 
@@ -21,7 +21,7 @@ mise run dev     # http://localhost:4321
 | `mise run preview`    | Serve the build                                        |
 | `mise run fix`        | Format and apply safe lint fixes                       |
 | `mise run check:fast` | Lint, format, spelling and type checks                 |
-| `mise run check`      | Everything CI runs: fast checks, build, e2e smoke test |
+| `mise run check`      | Everything CI runs: fast checks, build, e2e tests      |
 
 ## Contributing
 

@@ -1,0 +1,241 @@
+:root {
+	--paper: #f7f5ef;
+	--ink: #16150f;
+	--muted: #5f5c52;
+	--struck: #6a665d;
+	--photo: #e7e3d7;
+	--accent: #ffd21a;
+	/* text and outlines that sit on the accent: swap it together with --accent */
+	--on-accent: #16150f;
+	--gutter: clamp(1.25rem, 5vw, 4rem);
+	--pen: cubic-bezier(0.4, 0, 0.2, 1);
+	--land: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+html {
+	-webkit-text-size-adjust: 100%;
+	text-size-adjust: 100%;
+}
+
+body {
+	margin: 0;
+	background: var(--paper)
+		url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='.07'/%3E%3C/svg%3E");
+	color: var(--ink);
+	font: 400 1.0625rem / 1.5 var(--sans);
+	-webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+dl,
+dd {
+	margin: 0;
+}
+
+.chores,
+h1,
+h2,
+h3,
+dt {
+	font-family: var(--serif);
+	font-weight: 400;
+}
+
+ul {
+	padding: 0;
+	list-style: none;
+}
+
+a {
+	color: inherit;
+}
+
+a[href] {
+	cursor: pointer;
+}
+
+:focus-visible {
+	outline: 3px solid var(--focus, var(--ink));
+	outline-offset: 3px;
+	border-radius: 0.25rem;
+}
+
+.vh {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+.wrap {
+	max-width: 84rem;
+	margin-inline: auto;
+	padding-inline: var(--gutter);
+}
+
+.sec {
+	padding-bottom: clamp(4rem, 10vw, 8rem);
+}
+
+.title {
+	margin-bottom: clamp(1.5rem, 4vw, 2.5rem);
+	font-size: clamp(2rem, 1.3rem + 3vw, 3.75rem);
+	line-height: 1.05;
+	letter-spacing: -0.02em;
+}
+
+.text {
+	font-size: clamp(1.125rem, 1.05rem + 0.4vw, 1.375rem);
+	line-height: 1.35;
+}
+
+@media (min-width: 56rem) {
+	.split {
+		display: grid;
+		grid-template-columns: 11fr 9fr;
+		column-gap: 2rem;
+		align-items: baseline;
+	}
+}
+
+/* .m masks, .r rises inside it; the padding keeps descenders and overhangs from being cut */
+.m {
+	display: inline-block;
+	overflow: hidden;
+	vertical-align: top;
+	padding: 0.1em 0.06em 0.2em;
+	margin: -0.1em -0.06em -0.2em;
+}
+
+.r {
+	display: inline-block;
+}
+
+.link {
+	display: inline-flex;
+	align-items: center;
+	min-width: 2.75rem;
+	min-height: 2.75rem;
+	font-weight: 500;
+	text-decoration: underline;
+	text-decoration-thickness: 0.09em;
+	text-underline-offset: 0.24em;
+}
+
+.link:hover {
+	text-decoration-thickness: 0.22em;
+}
+
+.link:active {
+	transform: translateY(1px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.js .strike,
+	.js .swipe {
+		animation: draw var(--dur) var(--pen) var(--at) backwards;
+	}
+
+	.js .plane {
+		animation: fly var(--dur) var(--pen) var(--at) backwards;
+	}
+
+	.js .trail {
+		animation: trail var(--dur) var(--pen) var(--at) backwards;
+	}
+
+	.js .chores s {
+		animation: recede 0.35s ease-out calc(var(--at) + 0.1s) backwards;
+	}
+
+	.js .r {
+		animation: rise 0.5s var(--land) var(--at) backwards;
+	}
+
+	.js .settle {
+		animation: settle 0.34s ease-out var(--at) backwards;
+	}
+
+	.js .closing::before {
+		animation: pass 0.7s cubic-bezier(0.6, 0, 0.2, 1) backwards;
+	}
+
+	.js footer:not(.in) *,
+	.js:not(.go) .hero *,
+	.js .closing:not(.in) *,
+	.js .closing:not(.in)::before {
+		animation-play-state: paused;
+	}
+
+	/* a focused control must be visible, so focus puts its block in the final state at once */
+	.js :is(.hero, .closing):is(:focus-within, .shown) *,
+	.js .closing:is(:focus-within, .shown)::before {
+		animation: none;
+	}
+
+	.link {
+		transition: text-decoration-thickness 0.15s;
+	}
+}
+
+@keyframes draw {
+	from {
+		clip-path: inset(-100% 100% -100% -6%);
+	}
+	to {
+		clip-path: inset(-100% -6% -100% -6%);
+	}
+}
+
+/* the same slanted marker edge as the button fill, at page width */
+@keyframes pass {
+	from {
+		clip-path: polygon(0 0, 0 0, -6% 100%, 0 100%);
+	}
+	to {
+		clip-path: polygon(0 0, 106% 0, 100% 100%, 0 100%);
+	}
+}
+
+@keyframes fly {
+	from {
+		offset-distance: 0%;
+	}
+}
+
+@keyframes trail {
+	from {
+		stroke-dashoffset: 1;
+	}
+}
+
+@keyframes recede {
+	from {
+		color: var(--ink);
+	}
+}
+
+@keyframes rise {
+	from {
+		transform: translateY(150%);
+	}
+}
+
+@keyframes settle {
+	from {
+		opacity: 0;
+		transform: translateY(0.4rem);
+	}
+}

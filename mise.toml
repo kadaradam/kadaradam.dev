@@ -8,8 +8,8 @@ shellcheck = "0.12.0"
 jq = "1.8.2"
 
 [tasks.setup]
-description = "Install dependencies, Playwright's Chromium and git hooks"
-run = ["pnpm install", "pnpm exec playwright install chromium", "lefthook install"]
+description = "Install dependencies, Playwright's browsers and git hooks"
+run = ["pnpm install", "pnpm exec playwright install chromium webkit", "lefthook install"]
 
 [tasks.dev]
 description = "Start the dev server"
@@ -38,6 +38,6 @@ run = [
 ]
 
 [tasks.check]
-description = "Everything CI runs: fast checks, build and e2e smoke test"
+description = "Everything CI runs: fast checks, build and e2e tests"
 depends = ["check:fast"]
 run = ["pnpm astro build", "pnpm playwright test"]

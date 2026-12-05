@@ -4,7 +4,7 @@ Personal portfolio: a static Astro site, later a PWA, hosted on Cloudflare. The 
 
 ## Definition of done
 
-`mise run check` is green. It is exactly what CI runs: Biome, typos, actionlint, `astro check`, build, then a Playwright smoke test against `dist/`. Use `mise run check:fast` while iterating and `mise run fix` to apply formatting and safe lint fixes.
+`mise run check` is green. It is exactly what CI runs: Biome, typos, actionlint, `astro check`, build, then the Playwright tests against `dist/` in Chromium and WebKit. Use `mise run check:fast` while iterating and `mise run fix` to apply formatting and safe lint fixes.
 
 ## Workflow
 

@@ -1,0 +1,78 @@
+<section id="work" class="what wrap sec">
+	<h2 class="title">What I fix</h2>
+	<dl>
+		<div>
+			<dt>Enquiries that never wait.</dt>
+			<dd class="text">
+				Every message, form and email gets a fast, on-brand reply and lands in
+				the right place. You step in only when it matters.
+			</dd>
+		</div>
+		<div>
+			<dt>Paperwork that files itself.</dt>
+			<dd class="text">
+				Invoices, contracts and reports are read, checked and summarised.
+				Anything odd is flagged for a person.
+			</dd>
+		</div>
+		<div>
+			<dt>Photos and posts that sell.</dt>
+			<dd class="text">
+				Cleaner, brighter listing and menu photos, plus a month of content from
+				one sitting. It always matches what guests will actually find.
+			</dd>
+		</div>
+	</dl>
+	<p class="more">
+		Something else eating your week? Bring it. I’ll tell you plainly whether AI
+		can do it.
+	</p>
+</section>
+
+<style>
+.what {
+	padding-top: clamp(1rem, 4vw, 3rem);
+}
+
+dl {
+	display: grid;
+	gap: 1.75rem;
+}
+
+dt {
+	font-size: clamp(1.75rem, 1.4rem + 1.6vw, 2.5rem);
+	line-height: 1.05;
+	letter-spacing: -0.015em;
+}
+
+dd {
+	margin-top: 0.375rem;
+	max-width: 34rem;
+}
+
+.more {
+	margin-top: clamp(2rem, 5vw, 3rem);
+	max-width: 36rem;
+	font-size: clamp(1.25rem, 1.05rem + 0.9vw, 1.75rem);
+	font-weight: 500;
+	line-height: 1.25;
+	letter-spacing: -0.01em;
+}
+
+@media (min-width: 56rem) {
+	dl {
+		gap: 2.25rem;
+	}
+
+	dl div {
+		display: grid;
+		grid-template-columns: 11fr 9fr;
+		column-gap: 2rem;
+		align-items: baseline;
+	}
+
+	dd {
+		margin-top: 0;
+	}
+}
+</style>

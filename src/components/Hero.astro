@@ -1,0 +1,207 @@
+---
+import Actions from "./Actions.astro";
+---
+
+<section class="hero wrap">
+	<ul class="chores">
+		<li style="--at: 0.06s; --dur: 0.2s;">
+			<span class="vh">Crossed off: </span>
+			<s
+				>Answer the enquiry.<svg
+					class="strike"
+					viewBox="0 0 400 40"
+					preserveAspectRatio="none"
+					aria-hidden="true"
+					focusable="false"
+				>
+					<path
+						d="M2 27C1 23 5 21 10 21C60 22 130 22 200 18C270 14 340 9 397 5C399 5 400 7 398 8C345 15 272 21 201 25C131 29 61 30 11 31C6 31 3 30 2 27Z"
+					/>
+				</svg></s
+			>
+		</li>
+		<li style="--at: 0.34s; --dur: 0.24s;">
+			<span class="vh">Crossed off: </span>
+			<s
+				>Check the invoice.<svg
+					class="strike"
+					viewBox="0 0 400 40"
+					preserveAspectRatio="none"
+					aria-hidden="true"
+					focusable="false"
+				>
+					<path
+						d="M3 18C3 15 7 14 12 14C70 13 120 18 190 19C260 20 320 14 390 15C396 15 399 18 398 22C397 26 393 27 388 26C320 23 262 28 190 27C120 26 70 21 11 22C6 22 3 21 3 18Z"
+					/>
+				</svg></s
+			>
+		</li>
+		<li style="--at: 0.66s; --dur: 0.24s;">
+			<span class="vh">Crossed off: </span>
+			<s
+				>Fix the listing photos.<svg
+					class="strike"
+					viewBox="0 0 400 40"
+					preserveAspectRatio="none"
+					aria-hidden="true"
+					focusable="false"
+				>
+					<path
+						d="M2 13C3 10 7 9 12 10C90 13 170 19 250 23C300 25 350 25 396 20C399 20 400 23 397 25C352 33 300 33 250 31C170 27 90 21 10 18C5 17 1 16 2 13Z"
+					/>
+				</svg></s
+			>
+		</li>
+	</ul>
+
+	<h1>
+		<span class="m" style="--at: 0.58s;"
+			><span class="r">I automate</span></span
+		>{" "}
+		<br class="br-s">
+		<span class="hl"
+			><svg
+				class="swipe"
+				style="--at: 0.96s; --dur: 0.22s;"
+				viewBox="0 0 300 60"
+				preserveAspectRatio="none"
+				aria-hidden="true"
+				focusable="false"
+			>
+				<path
+					d="M3 8C80 4 190 6 296 1C299 1 300 3 299 6C297 22 300 38 297 55C200 58 100 55 4 59C2 59 1 57 1 55C3 40 1 24 3 8Z"
+				/>
+			</svg><svg
+				class="swipe"
+				style="--at: 1.22s; --dur: 0.2s;"
+				viewBox="0 0 300 60"
+				preserveAspectRatio="none"
+				aria-hidden="true"
+				focusable="false"
+			>
+				<path
+					d="M7 5C90 2 200 5 291 2C293 2 294 3 294 5C293 22 296 40 294 56C294 58 292 59 290 59C190 56 95 60 5 58C3 58 2 57 2 55C4 38 3 20 7 5Z"
+				/>
+			</svg><span class="m" style="--at: 0.62s;"
+				><span class="r">the work</span></span
+			></span
+		>{" "}
+		<br>
+		<span class="m" style="--at: 0.66s;"
+			><span class="r">you keep</span></span
+		>{" "}
+		<br class="br-s">
+		<span class="m" style="--at: 0.7s;"
+			><span class="r">putting off.</span></span
+		>
+	</h1>
+
+	<div class="pitch">
+		<p class="sub settle" style="--at: 0.96s;">
+			AI assistants and automations for small teams. They do the repetitive
+			part, you approve the result.
+		</p>
+		<Actions
+			at="1.02s"
+			callLabel="Tell me your slowest task"
+			emailLabel="or email me"
+		/>
+		<p class="fine settle" style="--at: 1.08s;">
+			Free 20-minute call. No pitch, no obligation.
+		</p>
+	</div>
+</section>
+
+<style>
+.hero {
+	position: relative;
+	z-index: 0;
+	padding-block: clamp(1.25rem, 4vh, 3.5rem) clamp(3.5rem, 10vh, 7rem);
+	font-size: var(--poster);
+}
+
+.chores {
+	font-size: 0.425em;
+	line-height: 1.18;
+	letter-spacing: -0.01em;
+	white-space: nowrap;
+}
+
+.chores s {
+	position: relative;
+	display: inline-block;
+	color: var(--struck);
+	text-decoration: none;
+}
+
+.strike {
+	position: absolute;
+	left: -2.5%;
+	top: 0.6em;
+	width: 105%;
+	height: 0.46em;
+	margin-top: -0.23em;
+	fill: var(--ink);
+	overflow: visible;
+	pointer-events: none;
+}
+
+h1 {
+	margin: 0.16em 0 0.3em -0.03em;
+	font-size: 1em;
+	line-height: 0.98;
+	letter-spacing: -0.025em;
+}
+
+.hl {
+	position: relative;
+	color: var(--on-accent);
+	display: inline-block;
+	vertical-align: top;
+	white-space: nowrap;
+}
+
+/* two passes, as a highlighter needs for letters this tall */
+.swipe {
+	position: absolute;
+	z-index: -1;
+	left: -3.5%;
+	top: 6%;
+	width: 107%;
+	height: 54%;
+	fill: var(--accent);
+	pointer-events: none;
+}
+
+.swipe + .swipe {
+	left: -2.2%;
+	top: 44%;
+	width: 104%;
+}
+
+.pitch {
+	display: grid;
+	gap: 1.125rem;
+	font-size: 1.0625rem;
+}
+
+.sub {
+	font-size: clamp(1.25rem, 1.05rem + 0.9vw, 1.75rem);
+	font-weight: 500;
+	line-height: 1.25;
+	letter-spacing: -0.01em;
+	max-width: 44rem;
+	text-wrap: pretty;
+}
+
+.fine {
+	color: var(--muted);
+	font-size: 0.9375rem;
+}
+
+@media (min-width: 40rem) {
+	.br-s {
+		display: none;
+	}
+}
+</style>

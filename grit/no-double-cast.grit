@@ -1,0 +1,3 @@
+`$value as unknown as $type` where {
+	register_diagnostic(span=$value, message="no-double-cast: `as unknown as T` hides a type error. Fix the type or narrow with a type guard.", severity="error")
+}

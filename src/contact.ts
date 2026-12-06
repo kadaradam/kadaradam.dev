@@ -1,3 +1,2 @@
-// Both are placeholders: the booking tool and the address are not chosen yet.
-export const BOOKING_URL = "https://cal.com/";
-export const CONTACT_EMAIL = "hello@kadaradam.dev";
+export const BOOKING_URL = "https://cal.com/kadaradam/call";
+export const CONTACT_EMAIL = "contact@kadaradam.dev";

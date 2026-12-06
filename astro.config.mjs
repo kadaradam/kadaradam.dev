@@ -3,6 +3,7 @@ import { defineConfig, fontProviders } from "astro/config";
 
 export default defineConfig({
 	site: "https://kadaradam.dev",
+	trailingSlash: "always",
 	fonts: [
 		{
 			provider: fontProviders.google(),

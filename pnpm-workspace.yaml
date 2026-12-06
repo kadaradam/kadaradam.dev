@@ -1,3 +1,7 @@
 minimumReleaseAge: 4320 # 3 days
 trustPolicy: no-downgrade
 engineStrict: true
+# wrangler only uploads dist/; its bundler and local runtime are never run
+allowBuilds:
+  esbuild: false
+  workerd: false

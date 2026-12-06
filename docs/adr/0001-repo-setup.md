@@ -17,7 +17,7 @@ kadaradam.dev is a small personal portfolio: a static site that will become a PW
 - **Supply chain**: pnpm installs only versions at least 3 days old, refuses trust downgrades, and blocks dependency build scripts (pnpm's default). Renovate uses the same 3-day delay, pins GitHub Actions to SHAs, automerges non-major dev-dependency updates on green CI, and leaves majors for review.
 - **GitHub**: public repo; `main` is protected by a ruleset that requires a PR and green CI and allows squash merges only.
 - **Agents**: `AGENTS.md` is the single source of instructions, and `CLAUDE.md` imports it. The Astro docs MCP server is configured in `.mcp.json`. Claude Code formats every edited file with Biome through a hook.
-- **Hosting**: Cloudflare (Workers static assets) with its Git integration for production and PR previews. Not wired up yet.
+- **Hosting**: Cloudflare (Workers static assets). GitHub Actions deploys `main` and gives each same-repo PR a Worker Preview on workers.dev, deleted when the PR closes.
 
 ## Consequences
 

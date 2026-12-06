@@ -1,7 +1,7 @@
 [tools]
-node = "26.14.0"
+node = "26.15.0"
 pnpm = "12.26.0"
-lefthook = "2.2.4"
+lefthook = "2.3.2"
 typos = "1.53.0"
 actionlint = "1.7.12"
 shellcheck = "0.12.0"
@@ -46,3 +46,8 @@ run = [
 description = "Everything CI runs: fast checks, build and e2e tests"
 depends = ["check:fast"]
 run = ["pnpm astro build", "pnpm playwright test"]
+
+[tasks.deploy]
+description = "Check, build and deploy the site to Cloudflare"
+depends = ["check"]
+run = "pnpm wrangler deploy"

@@ -23,6 +23,11 @@ mise run dev     # http://localhost:4321
 | `mise run fix`        | Format and apply safe lint fixes                       |
 | `mise run check:fast` | Lint, format, spelling and type checks                 |
 | `mise run check`      | Everything CI runs: fast checks, build, e2e tests      |
+| `mise run deploy`     | Check, then deploy to Cloudflare                       |
+
+## Deploying
+
+CI deploys every push to `main` once `mise run check` passes. To deploy by hand, run `pnpm wrangler login` once, then `mise run deploy`.
 
 ## Updating the CV
 

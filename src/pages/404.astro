@@ -1,0 +1,49 @@
+---
+import Actions from "../components/Actions.astro";
+import Footer from "../components/Footer.astro";
+import Base from "../layouts/Base.astro";
+---
+
+<Base
+	title="Page not found. Adam Kadar, AI engineer"
+	description="There is no page at this address."
+	noindex
+>
+	<main class="wrap nf">
+		<h1>There is no page at this address.</h1>
+		<p class="text">
+			The link may be out of date, or the address may have a typo.
+		</p>
+		<div class="next">
+			<Actions at="0s" callLabel="Book a free call" />
+			<a class="link" href="/">Go to the home page</a>
+		</div>
+	</main>
+	<Footer />
+</Base>
+
+<style>
+.nf {
+	display: grid;
+	gap: 1.25rem;
+	align-content: center;
+	min-height: 80svh;
+	padding-block: clamp(3rem, 10vh, 7rem);
+}
+
+h1 {
+	max-width: 14em;
+	font-size: clamp(2.5rem, 1.3rem + 5vw, 5.5rem);
+	line-height: 1;
+	letter-spacing: -0.025em;
+	text-wrap: balance;
+}
+
+.next {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.5rem 1.5rem;
+	margin-top: 0.75rem;
+}
+</style>

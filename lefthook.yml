@@ -10,6 +10,8 @@ pre-commit:
       exclude:
         - "*.pdf"
         - "*.jpg"
+        - "*.png"
+        - "*.ico"
 
 commit-msg:
   jobs:

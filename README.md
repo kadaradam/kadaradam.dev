@@ -19,9 +19,14 @@ mise run dev     # http://localhost:4321
 | `mise run dev`        | Dev server                                             |
 | `mise run build`      | Static build into `dist/`                              |
 | `mise run preview`    | Serve the build                                        |
+| `mise run cv`         | Rebuild the CV PDF from `cv/cv.typ`                    |
 | `mise run fix`        | Format and apply safe lint fixes                       |
 | `mise run check:fast` | Lint, format, spelling and type checks                 |
 | `mise run check`      | Everything CI runs: fast checks, build, e2e tests      |
+
+## Updating the CV
+
+The CV source is [`cv/cv.typ`](cv/cv.typ): layout helpers at the top, the content as plain text below. Edit a job or a bullet, then run `mise run cv` to rebuild `public/cv-adam-kadar.pdf` and commit both files. The build fails if the CV no longer fits on one page.
 
 ## Contributing
 

@@ -1,0 +1,144 @@
+---
+import Footer from "../components/Footer.astro";
+import { CONTACT_EMAIL } from "../contact";
+import Base from "../layouts/Base.astro";
+
+const email = `mailto:${CONTACT_EMAIL}`;
+---
+
+<Base
+	title="Privacy. Adam Kadar, AI engineer"
+	description="What personal data kadaradam.dev collects, why, who processes it, how long it is kept and what your rights are."
+>
+	<header class="wrap">
+		<a class="link" href="/">Back to the home page</a>
+	</header>
+	<main class="wrap">
+		<article>
+			<h1 class="title">Privacy</h1>
+			<p class="text">
+				This page explains what personal data I collect through this site, why,
+				and what you can do about it.
+			</p>
+			<p class="updated">Last updated: 6 December 2026</p>
+
+			<h2>Who is responsible</h2>
+			<p>Adam Kadar, AI engineer, Budapest, Hungary.</p>
+			<p><a class="link" href={email}>{CONTACT_EMAIL}</a></p>
+
+			<h2>What I collect and why</h2>
+			<h3>When you visit the site</h3>
+			<p>
+				Cloudflare hosts this site. To serve and protect it, Cloudflare
+				processes your IP address and the details of each request your browser
+				makes.
+			</p>
+			<p>
+				I count visits with Cloudflare Web Analytics. Cloudflare adds a small
+				script to each page for this. It sets no cookies and does not build a
+				profile of you.
+			</p>
+			<p>
+				The site itself sets no cookies, and that analytics script is the only
+				one from another company. The fonts are part of the site, so your
+				browser does not contact a font service.
+			</p>
+			<h3>When you email me</h3>
+			<p>
+				I receive your email address, your name and what you write. I use them
+				to answer you. My email is hosted by Zoho Mail in its EU data centre.
+			</p>
+			<h3>When you book a call</h3>
+			<p>
+				Bookings happen on Cal.com. It collects your name, your email address,
+				the task you describe and, if you give it, your company website. I use
+				these to prepare for the call and to hold it. Cal.com handles this data
+				under <a href="https://cal.com/privacy">its own privacy policy</a>.
+			</p>
+
+			<h2>Who processes it</h2>
+			<ul>
+				<li>Cloudflare: hosting and visit counts.</li>
+				<li>Zoho Mail: email, in its EU data centre.</li>
+				<li>Cal.com: call bookings.</li>
+			</ul>
+
+			<h2>How long I keep it</h2>
+			<p>
+				I keep emails and booking details as long as I need them to answer you.
+				If we work together, I keep them for the length of that work and for any
+				records the law requires me to keep.
+			</p>
+
+			<h2>Your rights</h2>
+			<p>Under the GDPR you can ask me to:</p>
+			<ul>
+				<li>show you the personal data I hold about you,</li>
+				<li>correct it,</li>
+				<li>delete it,</li>
+				<li>stop using it, if you object to how I use it.</li>
+			</ul>
+			<p>
+				You can also complain to <a href="https://naih.hu">NAIH</a>, the
+				Hungarian data protection authority.
+			</p>
+
+			<h2>Contact</h2>
+			<p>For any question or request about your data, email me.</p>
+			<p><a class="link" href={email}>{CONTACT_EMAIL}</a></p>
+		</article>
+	</main>
+	<Footer />
+</Base>
+
+<style>
+header {
+	padding-top: clamp(1rem, 3.5vh, 2.25rem);
+}
+
+main {
+	padding-block: clamp(2rem, 6vw, 4rem) clamp(4rem, 10vw, 8rem);
+}
+
+article {
+	max-width: 38rem;
+}
+
+.updated {
+	margin-top: 0.75rem;
+	color: var(--muted);
+	font-size: 0.9375rem;
+}
+
+h2 {
+	margin-top: clamp(2.5rem, 5vw, 3.5rem);
+	font-size: clamp(1.5rem, 1.25rem + 0.8vw, 1.75rem);
+	line-height: 1.1;
+	letter-spacing: -0.01em;
+}
+
+h3 {
+	margin-top: 1.5rem;
+	font-family: var(--sans);
+	font-weight: 600;
+	font-size: inherit;
+}
+
+ul {
+	padding-left: 1.25rem;
+	list-style: disc;
+}
+
+h2 + *,
+h3 + p,
+p + p,
+p + ul,
+ul + p {
+	margin-top: 0.75rem;
+}
+
+p > a:not(.link) {
+	text-decoration-thickness: 0.09em;
+	text-underline-offset: 0.24em;
+}
+</style>

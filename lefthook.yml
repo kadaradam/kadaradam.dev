@@ -6,6 +6,12 @@ pre-commit:
       stage_fixed: true
     - name: typos
       run: typos {staged_files}
+      # typos skips binaries when it walks the repo, but not when a file is named
+      exclude:
+        - "*.pdf"
+        - "*.jpg"
+        - "*.png"
+        - "*.ico"
 
 commit-msg:
   jobs:

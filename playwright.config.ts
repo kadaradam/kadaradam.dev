@@ -12,7 +12,10 @@ export default defineConfig({
 		baseURL: `http://localhost:${port}`,
 		trace: "on-first-retry",
 	},
-	projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"] } }],
+	projects: [
+		{ name: "chromium", use: { ...devices["Desktop Chrome"] } },
+		{ name: "webkit", use: { ...devices["Desktop Safari"] } },
+	],
 	webServer: {
 		// --ignore-lock keeps it in the foreground, even when Astro detects an AI agent.
 		command: `pnpm astro preview --port ${port} --ignore-lock`,

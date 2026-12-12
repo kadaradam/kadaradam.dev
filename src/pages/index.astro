@@ -1,16 +1,79 @@
 ---
+import Closing from "../components/Closing.astro";
+import Faq from "../components/Faq.astro";
+import Footer from "../components/Footer.astro";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import Offers from "../components/Offers.astro";
+import Steps from "../components/Steps.astro";
+import WhyMe from "../components/WhyMe.astro";
+import Base from "../layouts/Base.astro";
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8">
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg">
-		<link rel="icon" href="/favicon.ico">
-		<meta name="viewport" content="width=device-width">
-		<meta name="generator" content={Astro.generator}>
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Base
+	title="Adam Kadar, AI engineer. AI automation for small teams"
+	description="I build AI assistants and automations that handle enquiries, paperwork and content for small businesses. Book a free 20-minute call."
+>
+	<script is:inline slot="head">
+	document.documentElement.classList.add("js");
+	</script>
+	<Header />
+	<main>
+		<Hero />
+		<Offers />
+		<Steps />
+		<WhyMe />
+		<Faq />
+		<Closing />
+	</main>
+	<Footer />
+	<script>
+	const closing = document.querySelector(".closing");
+	if (closing && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+		const seen = new IntersectionObserver(
+			(entries) => {
+				for (const { target } of entries.filter(
+					(entry) => entry.isIntersecting,
+				)) {
+					target.classList.add("in");
+					seen.unobserve(target);
+				}
+			},
+			{ threshold: 0.25 },
+		);
+		// without the class the entrance would replay when focus leaves the block
+		for (const block of document.querySelectorAll(".hero, .closing")) {
+			block.addEventListener("focusin", () => block.classList.add("shown"), {
+				once: true,
+			});
+		}
+		const start = () => {
+			document.documentElement.classList.add("go");
+			// 1.45 s is the length of the opening sequence: a block already on screen waits for it
+			setTimeout(() => {
+				for (const block of document.querySelectorAll(".closing, footer"))
+					seen.observe(block);
+			}, 1450);
+		};
+		// waits for the display face (300 ms at most) so the marks are not drawn over text that then reflows
+		const wait = new Promise((done) => setTimeout(done, 300));
+		const face = getComputedStyle(closing)
+			.getPropertyValue("--serif")
+			.split(",")[0];
+		Promise.race([document.fonts.load(`1em ${face}`), wait]).then(start, start);
+	}
+	</script>
+</Base>
+
+<style>
+/* one fluid size drives the whole poster: the chores are set in em of the headline */
+main {
+	--poster: clamp(2.25rem, min(13.8vw, 8.2vh), 4.5rem);
+}
+
+@media (min-width: 40rem) {
+	main {
+		--poster: clamp(3rem, min(7.5vw, 12vh), 6.75rem);
+	}
+}
+</style>

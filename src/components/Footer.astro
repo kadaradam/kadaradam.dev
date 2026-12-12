@@ -1,0 +1,119 @@
+---
+import { CONTACT_EMAIL } from "../contact";
+---
+
+<footer class="wrap">
+	<p class="me">
+		<span>Adam Kadar, AI engineer</span>
+		<span class="dot" aria-hidden="true">·</span>
+		<span class="trip">
+			Budapest
+			<svg
+				class="route"
+				style="--at: 0.5s; --dur: 0.9s;"
+				viewBox="0 0 64 20"
+				aria-hidden="true"
+				focusable="false"
+			>
+				<mask
+					id="trail"
+					maskUnits="userSpaceOnUse"
+					x="0"
+					y="-6"
+					width="64"
+					height="32"
+				>
+					<path class="trail" pathLength="1" d="M4 16C18 1 44 0 59 12" />
+				</mask>
+				<path class="dots" mask="url(#trail)" d="M4 16C18 1 44 0 59 12" />
+				<path class="plane" d="M6 0-5-4-2.5 0-5 4ZM6 0H-2.5" />
+			</svg>
+			<span class="vh">{" to "}</span>
+			<span class="m" style="--at: 1.25s;"><span class="r">Bangkok</span></span>
+		</span>
+	</p>
+	<p class="links">
+		<a class="link" href="/cv-adam-kadar.pdf">CV (PDF)</a>
+		<span aria-hidden="true">·</span>
+		<a class="link" href="https://www.linkedin.com/in/kadaradam/">LinkedIn</a>
+		<span aria-hidden="true">·</span>
+		<a class="link" href={`mailto:${CONTACT_EMAIL}`}>Email</a>
+		<span aria-hidden="true">·</span>
+		<a class="link" href="/privacy/">Privacy</a>
+	</p>
+</footer>
+
+<style>
+footer {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.5rem 2rem;
+	padding-block: 1.25rem 2rem;
+	font-size: 0.9375rem;
+}
+
+.me {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0 0.4em;
+}
+
+/* on a phone the trip takes its own line, so the separator never ends a row */
+.dot {
+	display: none;
+}
+
+.trip {
+	display: inline-flex;
+	align-items: center;
+	white-space: nowrap;
+}
+
+.route {
+	width: 4.2em;
+	height: 1.3em;
+	margin-inline: 0.3em;
+	overflow: visible;
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 1.3;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+
+.dots {
+	stroke-dasharray: 0.1 3.4;
+}
+
+/* the mask uncovers the dots behind the plane: white shows, and one dash spans the whole path */
+.trail {
+	stroke: #fff;
+	stroke-width: 4;
+	stroke-dasharray: 1;
+}
+
+/* the plane rests at the end of the arc, so without motion it has already landed */
+.plane {
+	fill: var(--paper);
+	stroke-width: 1.1;
+	offset-path: path("M4 16C18 1 44 0 59 12");
+	offset-distance: 100%;
+	offset-rotate: auto;
+}
+
+@media (min-width: 40rem) {
+	.dot {
+		display: inline;
+	}
+}
+
+.links {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0 0.75rem;
+}
+</style>

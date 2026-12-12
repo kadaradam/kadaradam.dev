@@ -1,0 +1,78 @@
+---
+import { CONTACT_EMAIL } from "../contact";
+import Actions from "./Actions.astro";
+---
+
+<section class="closing">
+	<div class="wrap">
+		<h2>
+			<span class="m" style="--at: 0.3s;"
+				><span class="r"
+					>What<span class="ap">’</span>s your slowest task?</span
+				></span
+			>
+		</h2>
+		<p class="ask settle" style="--at: 0.5s;">
+			Describe it in 20 minutes. I’ll tell you honestly what AI can do, and what
+			it would take.
+		</p>
+		<Actions at="0.56s" callLabel="Book a free call" />
+		<p class="fine settle" style="--at: 0.62s;">
+			Or <a class="link" href={`mailto:${CONTACT_EMAIL}`}>email me</a> directly.
+			I reply within a day.
+		</p>
+	</div>
+</section>
+
+<style>
+/* on the dark block an ink border, ink hover fill and ink focus ring would vanish */
+.closing {
+	--btn-edge: var(--accent);
+	--btn-edge-over: var(--paper);
+	--btn-fill: var(--paper);
+	--btn-over: var(--ink);
+	--focus: var(--paper);
+	position: relative;
+	isolation: isolate;
+	color: var(--paper);
+	padding-block: clamp(2.75rem, 6vw, 4.75rem);
+}
+
+.closing::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	background: var(--ink);
+}
+
+h2 {
+	font-size: clamp(2.5rem, 1.3rem + 6vw, 6.5rem);
+	text-wrap: balance;
+	line-height: 1;
+	letter-spacing: -0.025em;
+}
+
+/* Young Serif sets a wide gap after the apostrophe at display sizes */
+.ap {
+	letter-spacing: -0.1em;
+}
+
+.ask {
+	margin-top: 1.25rem;
+	max-width: 32rem;
+	font-size: clamp(1.25rem, 1.05rem + 0.9vw, 1.75rem);
+	font-weight: 500;
+	line-height: 1.25;
+	letter-spacing: -0.01em;
+}
+
+.closing :global(.act) {
+	margin-top: 1.75rem;
+}
+
+.fine {
+	margin-top: 0.5rem;
+	font-size: 0.9375rem;
+}
+</style>

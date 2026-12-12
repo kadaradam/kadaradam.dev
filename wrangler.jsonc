@@ -1,0 +1,13 @@
+{
+	"$schema": "./node_modules/wrangler/config-schema.json",
+	"name": "kadaradam-dev",
+	"compatibility_date": "2026-12-06",
+	"assets": {
+		"directory": "./dist",
+		"not_found_handling": "404-page"
+	},
+	"routes": [{ "pattern": "kadaradam.dev", "custom_domain": true }],
+	"workers_dev": false,
+	"preview_urls": true,
+	"previews": {}
+}
